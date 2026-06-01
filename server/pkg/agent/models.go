@@ -141,6 +141,12 @@ func ListModels(ctx context.Context, providerType, executablePath string) ([]Mod
 		return cachedDiscovery(providerType, func() ([]Model, error) {
 			return discoverOpenclawAgents(ctx, executablePath)
 		})
+	case "codebuddy":
+		// CodeBuddy has no documented model-listing command and the available
+		// models depend on the user's account/plan. Return an empty catalog so
+		// the daemon's model_list endpoint succeeds; the UI then offers a manual
+		// model-entry field (model selection is still honoured via --model).
+		return []Model{}, nil
 	default:
 		return nil, fmt.Errorf("unknown agent type: %q", providerType)
 	}
