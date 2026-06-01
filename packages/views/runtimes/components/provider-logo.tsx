@@ -153,6 +153,20 @@ function AntigravityLogo({ className }: { className: string }) {
   return <img src={antigravityLogoSrc} alt="Antigravity" className={className} />;
 }
 
+// CodeBuddy (Tencent) — official app icon, shipped as a PNG asset next to
+// this file (converted from CodeBuddy.app's .icns). Normalised the same way
+// as the Antigravity import so neither bundler's narrower type breaks the
+// other's typecheck.
+import codebuddyLogo from "./codebuddy-logo.png";
+const codebuddyLogoSrc: string = (() => {
+  const asset = codebuddyLogo as unknown;
+  return typeof asset === "string" ? asset : (asset as { src: string }).src;
+})();
+
+function CodeBuddyLogo({ className }: { className: string }) {
+  return <img src={codebuddyLogoSrc} alt="CodeBuddy" className={className} />;
+}
+
 // Kiro CLI — official icon sourced from kiro.dev/icon.svg.
 function KiroLogo({ className }: { className: string }) {
   const maskId = `kiro-logo-mask-${useId().replace(/:/g, "")}`;
@@ -224,6 +238,8 @@ export function ProviderLogo({
       return <GeminiLogo className={className} />;
     case "antigravity":
       return <AntigravityLogo className={className} />;
+    case "codebuddy":
+      return <CodeBuddyLogo className={className} />;
     default:
       return <Monitor className={className} />;
   }

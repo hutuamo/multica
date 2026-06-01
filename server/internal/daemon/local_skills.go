@@ -62,6 +62,8 @@ func localSkillRootForProvider(provider string) (string, bool, error) {
 	switch provider {
 	case "claude":
 		return filepath.Join(home, ".claude", "skills"), true, nil
+	case "codebuddy":
+		return filepath.Join(home, ".codebuddy", "skills"), true, nil
 	case "codex":
 		codexHome := strings.TrimSpace(os.Getenv("CODEX_HOME"))
 		if codexHome == "" {
